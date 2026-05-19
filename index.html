@@ -1,0 +1,1705 @@
+<!DOCTYPE html>
+<html lang="zh-TW" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>N4 日文文法智慧學習地圖 APP - Project Mei-yi</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#f5f7fa',
+                            100: '#e4e8f0',
+                            200: '#c8d1e2',
+                            500: '#4f46e5', /* Indigo main */
+                            600: '#4338ca',
+                            700: '#3730a3',
+                            accent: '#ec4899', /* Pink touch */
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'Noto Sans TC', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght=300;400;500;600;700&family=Noto+Sans+TC:wght=300;400;500;700&display=swap');
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 3px;
+        }
+        .dark .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #475569;
+        }
+        /* Card Flip Styles for Anki Mode */
+        .perspective-1000 {
+            perspective: 1000px;
+        }
+        .transform-style-3d {
+            transform-style: preserve-3d;
+        }
+        .backface-hidden {
+            backface-visibility: hidden;
+        }
+        .rotate-y-180 {
+            transform: rotateY(180deg);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-900 dark:text-slate-100 transition-colors duration-300 font-sans min-h-screen">
+
+<div id="app" class="flex flex-col min-h-screen">
+    <header class="sticky top-0 z-40 bg-white/80 dark:bg-slate-900/80 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 transition-all">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <span class="flex items-center justify-center w-10 h-10 rounded-xl bg-gradient-to-tr from-brand-500 to-indigo-600 text-white shadow-lg shadow-brand-500/20">
+                    <svg xmlns="http://www.w3.org/2000/xl" class="h-6 w-6 animate-pulse" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+                    </svg>
+                </span>
+                <div>
+                    <h1 class="text-lg font-bold tracking-tight text-slate-900 dark:text-white flex items-center gap-2">
+                        N4 核心文法智慧學習地圖 APP
+                    </h1>
+                    <p class="text-xs text-slate-500 dark:text-slate-400">專案協作者: <span class="font-medium text-brand-500">Mei-yi & 讀書夥伴</span></p>
+                </div>
+            </div>
+
+            <div class="flex items-center space-x-2">
+                <button id="btn-flashcard" onclick="toggleFlashcardMode()" class="hidden md:flex px-3 py-1.5 text-xs font-semibold rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 items-center gap-1 transition" title="隱藏文法中文與意譯，方便背誦與自我抽考">
+                    <span id="flashcard-icon">👁️</span>
+                    <span id="flashcard-text">背誦模式: 關閉</span>
+                </button>
+
+                <button onclick="openQuizModal()" class="px-3 py-1.5 text-xs font-semibold text-white bg-gradient-to-r from-pink-500 to-rose-500 rounded-lg hover:from-pink-600 hover:to-rose-600 shadow-md flex items-center gap-1 transition">
+                    📝 隨堂抽考
+                </button>
+
+                <button onclick="toggleDarkMode()" class="p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition text-slate-500 dark:text-slate-400" aria-label="切換深淺色模式">
+                    <svg id="theme-icon-light" class="h-5 w-5 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707-.707m12.728 0l-.707.707M6.343 6.343l-.707-.707m2.828 9.9a5 5 0 117.072 0l-7.072 0z"/></svg>
+                    <svg id="theme-icon-dark" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <div class="bg-indigo-900 text-white py-3 px-4 shadow-inner">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4 text-xs">
+            <div class="flex items-center space-x-3 w-full md:w-auto justify-between md:justify-start border-b md:border-b-0 pb-2 md:pb-0 border-indigo-800">
+                <span class="font-medium flex items-center gap-1.5 text-indigo-200">
+                    ⏰ <span class="font-bold text-white">智慧時光加速器：</span>
+                    <span id="virtual-date-display" class="bg-indigo-950 px-2.5 py-1 rounded-md text-emerald-400 font-mono tracking-wider font-semibold">2026-05-19</span>
+                </span>
+                <div class="flex space-x-1">
+                    <button onclick="fastForwardTime(1)" class="bg-indigo-600 hover:bg-indigo-500 active:scale-95 px-2 py-1 rounded font-bold transition">+1 天</button>
+                    <button onclick="fastForwardTime(3)" class="bg-indigo-600 hover:bg-indigo-500 active:scale-95 px-2 py-1 rounded font-bold transition">+3 天</button>
+                    <button onclick="fastForwardTime(7)" class="bg-indigo-600 hover:bg-indigo-500 active:scale-95 px-2 py-1 rounded font-bold transition">+7 天</button>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-3">
+                <div class="flex items-center gap-1 text-slate-300">
+                    📚 今日待複習：
+                    <span id="due-count-badge" class="bg-rose-500 text-white font-bold px-2 py-0.5 rounded-full text-[11px] animate-bounce">0</span>
+                </div>
+                <button onclick="openAnkiStudyRoom()" id="btn-anki-room" class="bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-600 hover:to-teal-600 text-white font-bold px-4 py-1.5 rounded-lg shadow-md transition transform hover:scale-105 active:scale-95 flex items-center gap-1">
+                    🧠 啟動 Anki 複習大廳
+                </button>
+            </div>
+
+            <div class="flex items-center space-x-3 w-full md:w-auto justify-between md:justify-end">
+                <span class="text-indigo-200">🔔 每日一句推播：</span>
+                <div class="flex items-center space-x-2">
+                    <button onclick="triggerMockPushNotification()" class="bg-gradient-to-r from-pink-500 to-brand-500 hover:from-pink-600 hover:to-brand-600 font-bold px-3 py-1.5 rounded-lg active:scale-95 transition shadow">
+                        即刻模擬推播
+                    </button>
+                    <button id="btn-native-push" onclick="requestNativePushPermission()" class="bg-slate-800 hover:bg-slate-700 text-slate-300 px-2 py-1.5 rounded-lg transition" title="授權瀏覽器原生系統通知（當作為 PWA 或網頁使用時）">
+                        開啟權限
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <main class="flex-grow max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full">
+        <section class="mb-8 bg-white dark:bg-slate-800 rounded-2xl p-6 shadow-sm border border-slate-100 dark:border-slate-800/80 transition-all">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-6 items-center">
+                <div class="md:col-span-1 border-r border-slate-100 dark:border-slate-700/50 pr-6 flex flex-col justify-center">
+                    <h3 class="text-sm font-medium text-slate-500 dark:text-slate-400">系統智慧排程進度</h3>
+                    <div class="flex items-baseline mt-2">
+                        <span id="stats-total-pct" class="text-4xl font-black text-brand-500">0%</span>
+                        <span id="stats-total-ratio" class="ml-2 text-sm text-slate-500 dark:text-slate-400">0/37 掌握</span>
+                    </div>
+                    <div class="w-full bg-slate-100 dark:bg-slate-700 rounded-full h-2 mt-4 overflow-hidden">
+                        <div id="stats-overall-progress" class="bg-gradient-to-r from-brand-500 to-indigo-600 h-full rounded-full transition-all duration-500" style="width: 0%"></div>
+                    </div>
+                </div>
+
+                <div class="md:col-span-3 grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <div class="bg-indigo-50/50 dark:bg-slate-700/20 rounded-xl p-4 border border-indigo-100/50 dark:border-slate-700/50">
+                        <div class="flex justify-between items-center mb-1">
+                            <span class="text-xs font-bold text-indigo-700 dark:text-indigo-400 tracking-wider">L1: 絕對核心</span>
+                            <span id="stats-l1-pct" class="text-xs font-bold text-indigo-700 dark:text-indigo-400">0%</span>
+                        </div>
+                        <div class="text-lg font-bold text-slate-800 dark:text-white" id="stats-l1-ratio">0 / 15</div>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 line-clamp-1">考試必考、職場天天用</p>
+                        <div class="w-full bg-slate-200 dark:bg-slate-700 rounded-full h-1.5 mt-2.5 overflow-hidden">
+                            <div id="stats-l1-bar" class="bg-indigo-500 h-full rounded-full transition-all duration-500" style="width: 0%"></div>
+                        </div>
+                    </div>
+
+                    <div class="bg-emerald-50/50 dark:bg-slate-700/20 rounded-xl p-4 border border-emerald-100/50 dark:border-slate-700/50">
+                        <div class="flex justify-between items-center mb-1">
+                            <span class="text-xs font-bold text-emerald-700 dark:text-emerald-400 tracking-wider">L2: 情境必備</span>
+                            <span id="stats-l2-pct" class="text-xs font-bold text-emerald-700 dark:text-emerald-400">0%</span>
+                        </div>
+                        <div class="text-lg font-bold text-slate-800 dark:text-white" id="stats-l2-ratio">0 / 12</div>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 line-clamp-1">表達個人意願、推測因果</p>
+                        <div class="w-full bg-slate-200 dark:bg-slate-700 rounded-full h-1.5 mt-2.5 overflow-hidden">
+                            <div id="stats-l2-bar" class="bg-emerald-500 h-full rounded-full transition-all duration-500" style="width: 0%"></div>
+                        </div>
+                    </div>
+
+                    <div class="bg-purple-50/50 dark:bg-slate-700/20 rounded-xl p-4 border border-purple-100/50 dark:border-slate-700/50">
+                        <div class="flex justify-between items-center mb-1">
+                            <span class="text-xs font-bold text-purple-700 dark:text-purple-400 tracking-wider">L3: 高級與禮儀</span>
+                            <span id="stats-l3-pct" class="text-xs font-bold text-purple-700 dark:text-purple-400">0%</span>
+                        </div>
+                        <div class="text-lg font-bold text-slate-800 dark:text-white" id="stats-l3-ratio">0 / 10</div>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 line-clamp-1">展現職場專業度、修飾語氣</p>
+                        <div class="w-full bg-slate-200 dark:bg-slate-700 rounded-full h-1.5 mt-2.5 overflow-hidden">
+                            <div id="stats-l3-bar" class="bg-purple-500 h-full rounded-full transition-all duration-500" style="width: 0%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="mb-6 bg-white dark:bg-slate-800 rounded-2xl p-4 shadow-sm border border-slate-100 dark:border-slate-800/80 transition-all">
+            <div class="flex flex-col lg:flex-row gap-4 items-center justify-between">
+                <div class="w-full lg:w-auto flex flex-col sm:flex-row gap-2 flex-grow max-w-4xl">
+                    <div class="relative flex-grow">
+                        <span class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                            <svg class="h-4 w-4 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                        </span>
+                        <input type="text" id="search-input" oninput="applyFilters()" placeholder="搜尋文法、語意、公式、例句..." class="w-full pl-9 pr-4 py-2 text-sm bg-slate-50 dark:bg-slate-700/50 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500 focus:bg-white dark:focus:bg-slate-800 text-slate-900 dark:text-white">
+                    </div>
+
+                    <div class="flex rounded-xl bg-slate-100 dark:bg-slate-700 p-0.5 whitespace-nowrap overflow-x-auto max-w-full custom-scrollbar">
+                        <button onclick="setLevelFilter('all')" id="tab-lvl-all" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-white dark:bg-slate-800 text-slate-800 dark:text-white shadow-sm transition">
+                            全部 37
+                        </button>
+                        <button onclick="setLevelFilter('L1')" id="tab-lvl-L1" class="px-3 py-1.5 text-xs font-semibold rounded-lg text-slate-600 dark:text-slate-300 hover:text-slate-800 dark:hover:text-white transition">
+                            L1 核心 15
+                        </button>
+                        <button onclick="setLevelFilter('L2')" id="tab-lvl-L2" class="px-3 py-1.5 text-xs font-semibold rounded-lg text-slate-600 dark:text-slate-300 hover:text-slate-800 dark:hover:text-white transition">
+                            L2 情境 12
+                        </button>
+                        <button onclick="setLevelFilter('L3')" id="tab-lvl-L3" class="px-3 py-1.5 text-xs font-semibold rounded-lg text-slate-600 dark:text-slate-300 hover:text-slate-800 dark:hover:text-white transition">
+                            L3 進階 10
+                        </button>
+                        <button onclick="setLevelFilter('due')" id="tab-lvl-due" class="px-3 py-1.5 text-xs font-bold rounded-lg text-rose-500 dark:text-rose-400 hover:text-rose-600 dark:hover:text-rose-300 transition flex items-center gap-1">
+                            🚨 待複習 <span id="tab-due-badge" class="bg-rose-500 text-white font-mono px-1.5 py-0.2 rounded-full text-[10px]">0</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="w-full lg:w-auto flex flex-wrap gap-2 justify-end">
+                    <select id="status-filter" onchange="applyFilters()" class="px-3 py-2 text-xs bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500 text-slate-700 dark:text-slate-300">
+                        <option value="all">專案狀態 (全部)</option>
+                        <option value="todo">未開始 (◯)</option>
+                        <option value="doing">學習中 (◑)</option>
+                        <option value="done">已掌握 (●)</option>
+                    </select>
+
+                    <select id="category-filter" onchange="applyFilters()" class="px-3 py-2 text-xs bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500 text-slate-700 dark:text-slate-300">
+                        <option value="all">文法分類 (全部)</option>
+                    </select>
+
+                    <button onclick="confirmResetAllProgress()" class="px-3 py-2 text-xs bg-red-50 hover:bg-red-100 dark:bg-red-950/20 dark:hover:bg-red-950/40 text-red-600 dark:text-red-400 rounded-xl font-medium transition" title="重置所有進度與筆記">
+                        🔄 重置專案
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <section class="space-y-8">
+            <div id="no-results" class="hidden py-16 text-center bg-white dark:bg-slate-800 rounded-2xl border border-dashed border-slate-200 dark:border-slate-700">
+                <p class="text-slate-500 dark:text-slate-400 text-lg">沒有找到符合搜尋與篩選條件的文法！</p>
+                <button onclick="clearAllFilters()" class="mt-4 px-4 py-2 text-xs font-semibold bg-brand-500 hover:bg-brand-600 text-white rounded-xl transition">
+                    清除篩選條件
+                </button>
+            </div>
+
+            <div id="grammar-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-white dark:bg-slate-950 border-t border-slate-200 dark:border-slate-900 mt-16 transition-colors">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row justify-between items-center text-xs text-slate-400 dark:text-slate-500 gap-4">
+            <p>© 2026 N4 Grammar AI Assistant Map. Designed for candidate masterclass passing.</p>
+            <div class="flex space-x-4">
+                <span class="hover:text-brand-500 cursor-pointer">隱私聲明</span>
+                <span>•</span>
+                <span class="hover:text-brand-500 cursor-pointer">使用說明</span>
+                <span>•</span>
+                <span class="hover:text-brand-500 cursor-pointer">數據離線存儲於 LocalStorage</span>
+            </div>
+        </div>
+    </footer>
+</div>
+
+<div id="anki-modal" class="fixed inset-0 z-50 bg-slate-900/80 backdrop-blur-sm hidden flex items-center justify-center p-4">
+    <div class="bg-slate-100 dark:bg-slate-800 w-full max-w-xl rounded-3xl shadow-2xl border border-slate-200 dark:border-slate-700 flex flex-col max-h-[95vh] overflow-hidden">
+        <div class="p-6 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-700 flex items-center justify-between">
+            <div class="flex items-center space-x-2">
+                <span class="text-2xl">🧠</span>
+                <div>
+                    <h3 class="text-lg font-bold text-slate-900 dark:text-white">Anki 智慧記憶複習大廳</h3>
+                    <p class="text-xs text-slate-500 dark:text-slate-400">基於 SM-2 間隔重複演算法排程</p>
+                </div>
+            </div>
+            <button onclick="closeAnkiStudyRoom()" class="p-2 rounded-xl text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800">
+                ✕
+            </button>
+        </div>
+
+        <div class="p-6 flex-grow flex flex-col justify-between overflow-y-auto custom-scrollbar" id="anki-card-container">
+        </div>
+
+        <div class="p-4 bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-700 text-center text-xs text-slate-400">
+            本階段複習完畢後，卡片將自動計算下一次最適合複習的時間。
+        </div>
+    </div>
+</div>
+
+<div id="quiz-modal" class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm hidden flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-800 w-full max-w-lg rounded-2xl shadow-xl border border-slate-100 dark:border-slate-700 flex flex-col max-h-[90vh]">
+        <div class="p-6 border-b border-slate-100 dark:border-slate-700 flex items-center justify-between">
+            <div>
+                <h3 class="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                    🎯 N4 文法模擬隨堂抽考
+                </h3>
+                <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">每次抽取 5 題，測試看看你的實力！</p>
+            </div>
+            <button onclick="closeQuizModal()" class="p-2 rounded-lg text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-700">
+                ✕
+            </button>
+        </div>
+
+        <div class="p-6 overflow-y-auto custom-scrollbar flex-grow space-y-6" id="quiz-container">
+        </div>
+
+        <div class="p-6 border-t border-slate-100 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/30 flex justify-between items-center">
+            <button onclick="generateNewQuiz()" class="px-4 py-2 text-xs font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-slate-700 dark:hover:bg-slate-600 text-slate-700 dark:text-slate-300 rounded-xl transition">
+                🎲 換一批題目
+            </button>
+            <div class="flex gap-2">
+                <button id="quiz-check-btn" onclick="checkQuizAnswers()" class="px-4 py-2 text-xs font-bold bg-brand-500 hover:bg-brand-600 text-white rounded-xl shadow-md transition">
+                    💡 驗證答案
+                </button>
+                <button onclick="closeQuizModal()" class="px-4 py-2 text-xs font-semibold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 rounded-xl transition">
+                    關閉
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="custom-dialog-overlay" class="fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm hidden flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-800 rounded-2xl max-w-sm w-full p-6 shadow-2xl border border-slate-100 dark:border-slate-700 flex flex-col space-y-4">
+        <div class="flex items-center space-x-3 text-amber-500">
+            <span class="text-3xl" id="custom-dialog-icon">⚠️</span>
+            <h4 class="text-lg font-bold text-slate-900 dark:text-white" id="custom-dialog-title">系統確認</h4>
+        </div>
+        <p class="text-sm text-slate-500 dark:text-slate-400 leading-relaxed" id="custom-dialog-message">
+            你確定要執行此操作嗎？
+        </p>
+        <div class="flex justify-end space-x-2 pt-2">
+            <button id="custom-dialog-btn-cancel" onclick="closeCustomDialog(false)" class="px-4 py-2 text-xs font-semibold text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-700 rounded-xl transition">
+                取消
+            </button>
+            <button id="custom-dialog-btn-confirm" onclick="closeCustomDialog(true)" class="px-4 py-2 text-xs font-bold bg-brand-500 hover:bg-brand-600 text-white rounded-xl shadow transition">
+                確定
+            </button>
+        </div>
+    </div>
+</div>
+
+<div id="phone-push-simulator" class="fixed inset-x-0 top-6 z-50 max-w-sm mx-auto px-4 pointer-events-none hidden transition-all duration-500 transform -translate-y-24 opacity-0">
+    <div class="pointer-events-auto bg-black/80 dark:bg-slate-900/95 text-white p-4 rounded-2xl shadow-2xl border border-white/10 backdrop-blur-md flex items-start space-x-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-brand-500 to-indigo-600 flex items-center justify-center text-white shrink-0">
+            🇯🇵
+        </div>
+        <div class="flex-grow space-y-1">
+            <div class="flex justify-between items-center text-[10px] text-slate-400">
+                <span class="font-bold tracking-wide uppercase text-brand-400">N4 智慧日語 APP</span>
+                <span>現在</span>
+            </div>
+            <h5 class="text-xs font-black" id="mock-push-title">每日一句核心文法推薦</h5>
+            <p class="text-[11px] text-slate-300 font-medium" id="mock-push-text">正在載入精彩推薦...</p>
+            <div class="pt-2 flex space-x-2">
+                <button id="mock-push-btn-play" class="bg-brand-500 hover:bg-brand-600 text-[10px] font-bold px-2 py-1 rounded transition flex items-center gap-1">
+                    🔊 聽發音
+                </button>
+                <button id="mock-push-btn-view" class="bg-slate-700 hover:bg-slate-600 text-[10px] font-medium px-2 py-1 rounded transition">
+                    開啟查看
+                </button>
+            </div>
+        </div>
+        <button id="mock-push-btn-close" class="text-slate-400 hover:text-white text-xs shrink-0 p-1">
+            ✕
+        </button>
+    </div>
+</div>
+
+<script>
+    // Embedded JSON grammar data
+    const GRAMMAR_DATA = {
+      "projectName": "N4_Grammar_Project_Management_Map",
+      "totalCoreGrammar": 37,
+      "developer": "Mei-yi",
+      "levels": [
+        {
+          "level": "Level 1: Absolute Core",
+          "total": 15,
+          "description": "絕對核心（骨架），考試必考、職場天天用。",
+          "grammarList": [
+            {
+              "id": "L1-01",
+              "category": "て形延伸",
+              "grammar": "～てください",
+              "meaning": "請做某事",
+              "rule": "動詞て形 + ください",
+              "example": "資料をコピーしてください。",
+              "exampleMeaning": "請影印資料。"
+            },
+            {
+              "id": "L1-02",
+              "category": "て形延伸",
+              "grammar": "～てはいけません",
+              "meaning": "不可以做某事",
+              "rule": "動詞て形 + はいけません",
+              "example": "テスト中にスマホを見てはいけません。",
+              "exampleMeaning": "考試中不可以看手機。"
+            },
+            {
+              "id": "L1-03",
+              "category": "て形延伸",
+              "grammar": "～てもいいです",
+              "meaning": "可以做某事",
+              "rule": "動詞て形 + もいいです",
+              "example": "ここで写真を撮ってもいいですか。",
+              "exampleMeaning": "可以在這裡拍照嗎？"
+            },
+            {
+              "id": "L1-04",
+              "category": "て形延伸",
+              "grammar": "～ている",
+              "meaning": "正在做某事 / 狀態持續",
+              "rule": "動詞て形 + いる/います",
+              "example": "今、大学の食堂で田中先生を待っています。",
+              "exampleMeaning": "現在正在大學餐廳等田中老師。"
+            },
+            {
+              "id": "L1-05",
+              "category": "て形延伸",
+              "grammar": "～てから",
+              "meaning": "做完某事之後，接著做...",
+              "rule": "動詞て形 + から",
+              "example": "名前をチェックしてから、メールを送ります。",
+              "exampleMeaning": "檢查名字之後，再寄出郵件。"
+            },
+            {
+              "id": "L1-06",
+              "category": "ない形延伸",
+              "grammar": "～なければなりません",
+              "meaning": "必須、不得不做某事",
+              "rule": "動詞ない形 (去ない) + ければなりません",
+              "example": "午後3時に子供を迎えに行かなければなりません。",
+              "exampleMeaning": "下午3點必須去接小孩。"
+            },
+            {
+              "id": "L1-07",
+              "category": "ない形延伸",
+              "grammar": "～ないでください",
+              "meaning": "請不要做某事",
+              "rule": "動詞ない形 + でください",
+              "example": "大切な会議ですから、遅れないでください。",
+              "exampleMeaning": "因為是重要的會議，請不要遲到。"
+            },
+            {
+              "id": "L1-08",
+              "category": "ない形延伸",
+              "grammar": "～なくてもいいです",
+              "meaning": "不用做某事也沒關係",
+              "rule": "動詞ない形 (去ない) + くてもいいです",
+              "example": "明日は日曜日ですから、大学へ來なくてもいいです。",
+              "exampleMeaning": "明天是星期天，不用來大學也沒關係。"
+            },
+            {
+              "id": "L1-09",
+              "category": "た形延伸",
+              "grammar": "～たことがあります",
+              "meaning": "曾經做過某事",
+              "rule": "動詞た形 + ことがあります",
+              "example": "私は日本の京都へ行ったことがあります。",
+              "exampleMeaning": "我曾經去過日本的京都。"
+            },
+            {
+              "id": "L1-10",
+              "category": "た形延伸",
+              "grammar": "～たほうがいいです",
+              "meaning": "建議還是做某事比較好",
+              "rule": "動詞た形 + ほうがいいです",
+              "example": "疲れたときは、早く寝たほうがいいです。",
+              "exampleMeaning": "累的時候，還是早點睡比較好。"
+            },
+            {
+              "id": "L1-11",
+              "category": "た形延伸",
+              "grammar": "～たり、～たりします",
+              "meaning": "時而...時而... / 舉例動作",
+              "rule": "動詞た形 + り、動詞た形 + りします",
+              "example": "週末は買い物をしたり、子供と遊んだりします。",
+              "exampleMeaning": "週末時而買東西，時而陪小孩玩。"
+            },
+            {
+              "id": "L1-12",
+              "category": "ます形延伸",
+              "grammar": "～に行きます/來ます",
+              "meaning": "去/來做某事 (表達目的)",
+              "rule": "動詞ます形 (去ます) + に行きます/來ます",
+              "example": "コンビニへ飲み物を買いに行きます。",
+              "exampleMeaning": "去便利商店買飲料。"
+            },
+            {
+              "id": "L1-13",
+              "category": "ます形延伸",
+              "grammar": "～たいです",
+              "meaning": "想做某事 (第一人稱)",
+              "rule": "動詞ます形 (去ます) + たいです",
+              "example": "新しいiPhone 16を買いたいです。",
+              "exampleMeaning": "我想買新的 iPhone 16。"
+            },
+            {
+              "id": "L1-14",
+              "category": "ます形延伸",
+              "grammar": "～ながら",
+              "meaning": "一邊做 A，一邊做 B",
+              "rule": "動詞ます形 (去ます) + ながら",
+              "example": "お茶を飲みながら、台本を読みます。",
+              "exampleMeaning": "一邊喝茶，一邊看腳本。"
+            },
+            {
+              "id": "L1-15",
+              "category": "ます形延伸",
+              "grammar": "～方",
+              "meaning": "做某事的方法",
+              "rule": "動詞ます形 (去ます) + 方 (かた)",
+              "example": "新しいパソコンの使い方がわかりません。",
+              "exampleMeaning": "我不知道新電腦的使用方法。"
+            }
+          ]
+        },
+        {
+          "level": "Level 2: Scenario Required",
+          "total": 12,
+          "description": "情境必備（語氣），表達個人意願、推測與因果關係。",
+          "grammarList": [
+            {
+              "id": "L2-01",
+              "category": "普通體延伸",
+              "grammar": "～つもりです",
+              "meaning": "打算/不打算做某事",
+              "rule": "動詞原型/ない形 + つもりです",
+              "example": "7月にJLPT N4の試験を受けるつもりです。",
+              "exampleMeaning": "我打算在 7 月參加 JLPT N4 的考試。"
+            },
+            {
+              "id": "L2-02",
+              "category": "普通體延伸",
+              "grammar": "～と思います",
+              "meaning": "我覺得... / 我認為...",
+              "rule": "動詞普通體 + と思います",
+              "example": "明日は雨が降ると思います。",
+              "exampleMeaning": "我覺得明天會下雨。"
+            },
+            {
+              "id": "L2-03",
+              "category": "普通體延伸",
+              "grammar": "～でしょう",
+              "meaning": "大概是...吧 (推測)",
+              "rule": "動詞普通體 + でしょう",
+              "example": "今年のN4試験は難しいでしょう。",
+              "exampleMeaning": "今年的 N4 考試大概會很難吧。"
+            },
+            {
+              "id": "L2-04",
+              "category": "普通體延伸",
+              "grammar": "～かもしれません",
+              "meaning": "也許...也說不定",
+              "rule": "動詞普通體 + かもしれません",
+              "example": "道が混んでいますから、田中先生は遅れるかもしれません。",
+              "exampleMeaning": "因為路上很塞，田中老師也許會遲到也說不定。"
+            },
+            {
+              "id": "L2-05",
+              "category": "條件與原因",
+              "grammar": "～たら",
+              "meaning": "如果...的話 / 一旦...之後",
+              "rule": "動詞た形 + ら",
+              "example": "もし雨が降ったら、車で子供を迎えに行きます。",
+              "exampleMeaning": "如果下雨的話，我就開車去接小孩。"
+            },
+            {
+              "id": "L2-06",
+              "category": "條件與原因",
+              "grammar": "～と",
+              "meaning": "一...就... (必然結果)",
+              "rule": "動詞原型 + と",
+              "example": "このボタンを押すと、自動でメールが送られます。",
+              "exampleMeaning": "一按這個按鈕，郵件就會自動寄出。"
+            },
+            {
+              "id": "L2-07",
+              "category": "條件與原因",
+              "grammar": "～し、～し",
+              "meaning": "既...又...，所以...",
+              "rule": "普通體 + し、普通體 + し",
+              "example": "この仕事は面白いし、先生も優しいし、とてもいいです。",
+              "exampleMeaning": "這份工作既有趣，老師又溫柔，真的非常好。"
+            },
+            {
+              "id": "L2-08",
+              "category": "狀態與變化",
+              "grammar": "～になります",
+              "meaning": "變得... / 成為...",
+              "rule": "い形去い+くなります / な形・名詞+になります",
+              "example": "5月になって、だんだん暑くなりました。",
+              "exampleMeaning": "到了 5 月，天氣漸漸變熱了。"
+            },
+            {
+              "id": "L2-09",
+              "category": "狀態與變化",
+              "grammar": "～にします",
+              "meaning": "決定要... (個人選擇)",
+              "rule": "名詞 + にします",
+              "example": "食堂でのお茶は、冷たい緑茶にします。",
+              "exampleMeaning": "在餐廳喝的茶，我決定選冰綠茶。"
+            },
+            {
+              "id": "L2-10",
+              "category": "狀態與變化",
+              "grammar": "～のために",
+              "meaning": "為了... (明確目的/原因)",
+              "rule": "動詞原型 + ために / 名詞 + のために",
+              "example": "N4試験に合格するために、毎日勉強しています。",
+              "exampleMeaning": "為了通過 N4 考試，我每天都在讀書。"
+            },
+            {
+              "id": "L2-11",
+              "category": "聽說與外觀",
+              "grammar": "～そうです (聽說)",
+              "meaning": "聽說...",
+              "rule": "動詞普通體 + そうです",
+              "example": "新的劇本聽說已經完成了。",
+              "exampleMeaning": "聽說新的腳本已經完成了。"
+            },
+            {
+              "id": "L2-12",
+              "category": "聽說與外觀",
+              "grammar": "～そうです (樣態)",
+              "meaning": "看起來好像...",
+              "rule": "動詞ます形 (去ます) + そうです / 形容詞去字尾",
+              "example": "このリンゴは甘そうです。",
+              "exampleMeaning": "這個蘋果看起來好像很好吃（甜）。"
+            }
+          ]
+        },
+        {
+          "level": "Level 3: Advanced & Etiquette",
+          "total": 10,
+          "description": "高級修飾與社會禮儀（修飾），展現職場專業度與潛規則。",
+          "grammarList": [
+            {
+              "id": "L3-01",
+              "category": "敬語與立場",
+              "grammar": "尊敬語 (いらっしゃいます等)",
+              "meaning": "提昇對方、長輩的動作",
+              "rule": "特定動詞轉變",
+              "example": "田中先生が食堂にいらっしゃいました。",
+              "exampleMeaning": "田中老師來到了餐廳。"
+            },
+            {
+              "id": "L3-02",
+              "category": "敬語與立場",
+              "grammar": "謙讓語 (差し上げます等)",
+              "meaning": "降低自己以表示對他人的尊敬",
+              "rule": "特定動詞轉變",
+              "example": "先生にお茶を差し上げます。",
+              "exampleMeaning": "我給老師茶（敬語表達）。"
+            },
+            {
+              "id": "L3-03",
+              "category": "敬語與立場",
+              "grammar": "授受動詞 (てくれます等)",
+              "meaning": "誰幫誰做某事的恩惠關係",
+              "rule": "動詞て形 + くれます/もらいます/あげます",
+              "example": "田中先生が資料をチェックしてくれました。",
+              "exampleMeaning": "田中老師幫我檢查了資料。"
+            },
+            {
+              "id": "L3-04",
+              "category": "限制與心理障礙",
+              "grammar": "～わけにはいかない",
+              "meaning": "基於責任/常理不能做某事",
+              "rule": "動詞原型 + わけにはいかない",
+              "example": "大事な会議があります長ですから、急に家へ戻るわけにはいきません。",
+              "exampleMeaning": "因為有重要的會議，我沒辦法突然回家。"
+            },
+            {
+              "id": "L3-05",
+              "category": "限制與心理障礙",
+              "grammar": "～はずがない",
+              "meaning": "不可能... / 絕對不會...",
+              "rule": "動詞原型 + はずがない",
+              "example": "ちゃんと準備しましたから、間違えるはずがありません。",
+              "exampleMeaning": "因為有好好準備，絕對不可能出錯。"
+            },
+            {
+              "id": "L3-06",
+              "category": "難易度與特徵",
+              "grammar": "～やすい",
+              "meaning": "容易... / 好...",
+              "rule": "動詞ます形 (去ます) + やすい",
+              "example": "この原住民族語のサイトはとても使いやすいです。",
+              "exampleMeaning": "這個原住民族語的網站非常容易使用。"
+            },
+            {
+              "id": "L3-07",
+              "category": "難易度與特徵",
+              "grammar": "～にくい",
+              "meaning": "難以...",
+              "rule": "動詞ます形 (去ます) + にくい",
+              "example": "雨の日は、道が滑りやすくて歩きにくいです。",
+              "exampleMeaning": "下雨天路很容易滑，很難走路。"
+            },
+            {
+              "id": "L3-08",
+              "category": "習慣與決定",
+              "grammar": "～ことにする",
+              "meaning": "自己決定要養成某個習慣",
+              "rule": "動詞原型 + ことにする",
+              "example": "毎日、日本語の單語を10個覚えることにしています。",
+              "exampleMeaning": "我決定每天都要記 10 個日文單字。"
+            },
+            {
+              "id": "L3-09",
+              "category": "習慣與決定",
+              "grammar": "～ことになる",
+              "meaning": "由於規定或客觀環境決定某事",
+              "rule": "動詞原型 + ことになる",
+              "example": "來週、大學的數位學習會議に出席することになりました。",
+              "exampleMeaning": "下週確定（被決定）要出席大學的數位學習會議。"
+            },
+            {
+              "id": "L3-10",
+              "category": "習慣與決定",
+              "grammar": "～ようになっている",
+              "meaning": "系統/機器被設定為會自動如何",
+              "rule": "動詞原型 + ようになっている",
+              "example": "這個應用腳本執行時，會設定為自動寄信。",
+              "exampleMeaning": "執行這個 Apps Script 的話，系統就會設定為自動寄信。"
+            }
+          ]
+        }
+      ]
+    };
+
+    // Flat list of all grammar for easy searching and randomized quiz selection
+    const ALL_GRAMMAR = [];
+    GRAMMAR_DATA.levels.forEach(lvl => {
+        lvl.grammarList.forEach(g => {
+            let extractedLevelId = "L1";
+            if(lvl.level.includes("Level 2")) extractedLevelId = "L2";
+            if(lvl.level.includes("Level 3")) extractedLevelId = "L3";
+            
+            ALL_GRAMMAR.push({
+                ...g,
+                levelLabel: lvl.level,
+                levelId: extractedLevelId
+            });
+        });
+    });
+
+    // State management
+    let activeLevelFilter = 'all';
+    let isFlashcardMode = false;
+    let quizData = [];
+    let customDialogCallback = null;
+
+    // Time Travel State
+    let currentVirtualTime = new Date("2026-05-19T00:00:00");
+
+    let state = {
+        progress: {}, // { id: 'todo' | 'doing' | 'done' }
+        notes: {},     // { id: 'user typed notes...' }
+        anki: {}      // { id: { interval: 1, repetition: 0, easeFactor: 2.5, nextReviewDate: timestamp } }
+    };
+
+    // Smart Cloze Masking Engine
+    function getMaskedExample(item) {
+        let example = item.example;
+        const id = item.id;
+
+        // Custom overrides for tilde stripping, polite form adjustments, and safe masking
+        const overrides = {
+            "L1-01": () => example.replace("てください", "______"),
+            "L1-02": () => example.replace("てはいけません", "______"),
+            "L1-03": () => example.replace("てもいいですか", "______"),
+            "L1-04": () => example.replace("ています", "______"),
+            "L1-05": () => example.replace("てから", "______"),
+            "L1-06": () => example.replace("なければなりません", "______"),
+            "L1-07": () => example.replace("ないでください", "______"),
+            "L1-08": () => example.replace("なくてもいいです", "______"),
+            "L1-09": () => example.replace("たことがあります", "______"),
+            "L1-10": () => example.replace("たほうがいいです", "______"),
+            "L1-11": () => example.replace("したり、", "______、").replace("りします", "______"),
+            "L1-12": () => example.replace("に行きます", "______"),
+            "L1-13": () => example.replace("たいです", "______"),
+            "L1-14": () => example.replace("ながら", "______"),
+            "L1-15": () => example.replace("使い方", "______"),
+            "L2-01": () => example.replace("つもりです", "______"),
+            "L2-02": () => example.replace("と思います", "______"),
+            "L2-03": () => example.replace("でしょう", "______"),
+            "L2-04": () => example.replace("かもしれません", "______"),
+            "L2-05": () => example.replace("たら", "______"),
+            "L2-06": () => example.replace("すと、", "______、"), // replace conditional 'to' safely without breaking letters
+            "L2-07": () => example.replace(/し、/g, "______、"),
+            "L2-08": () => example.replace("變成了", "______").replace("になって", "______").replace("くなりました", "______"),
+            "L2-09": () => example.replace("にします", "______"),
+            "L2-10": () => example.replace("ために", "______"),
+            "L2-11": () => example.replace("そうです", "______"),
+            "L2-12": () => example.replace("そうです", "______"),
+            "L3-01": () => example.replace("いらっしゃいました", "______"),
+            "L3-02": () => example.replace("差し上げます", "______"),
+            "L3-03": () => example.replace("してくれました", "______"),
+            "L3-04": () => example.replace("わけにはいきません", "______"),
+            "L3-05": () => example.replace("はずがありません", "______"),
+            "L3-06": () => example.replace("使いやすい", "______"),
+            "L3-07": () => example.replace("歩きにくい", "______"),
+            "L3-08": () => example.replace("ことにしています", "______"),
+            "L3-09": () => example.replace("ことになりました", "______"),
+            "L3-10": () => example.replace("ようになっています", "______")
+        };
+
+        if (overrides[id]) {
+            return overrides[id]();
+        }
+
+        // Fallback replacement
+        let cleanGrammar = item.grammar.replace(/^[～~]/, '').trim();
+        return example.replace(cleanGrammar, "______");
+    }
+
+    // Text-to-Speech (TTS) using Browser Web Speech API
+    function speakJapanese(text) {
+        if (!('speechSynthesis' in window)) {
+            showNotification("⚠️ 您的系統/瀏覽器目前不支援語音播放功能。");
+            return;
+        }
+        window.speechSynthesis.cancel();
+        let cleanText = text.replace(/^[～~]/, '').trim();
+        const utterance = new SpeechSynthesisUtterance(cleanText);
+        utterance.lang = 'ja-JP';
+        utterance.rate = 0.82; 
+        
+        if (window.speechSynthesis.getVoices) {
+            const voices = window.speechSynthesis.getVoices();
+            const jaVoice = voices.find(v => v.lang === 'ja-JP' || v.lang.startsWith('ja-'));
+            if (jaVoice) {
+                utterance.voice = jaVoice;
+            }
+        }
+        window.speechSynthesis.speak(utterance);
+    }
+
+    function speakById(id, type) {
+        const item = ALL_GRAMMAR.find(g => g.id === id);
+        if (!item) return;
+        const text = type === 'grammar' ? item.grammar : item.example;
+        speakJapanese(text);
+        showNotification(`🔊 播放中：${text}`);
+    }
+
+    // Custom Toast notifications
+    function showNotification(msg) {
+        const toast = document.createElement('div');
+        toast.className = "fixed bottom-6 right-6 z-50 bg-slate-900 text-white dark:bg-white dark:text-slate-900 px-4 py-3 rounded-xl shadow-xl text-xs font-bold transition-all duration-300 translate-y-20 opacity-0 flex items-center gap-2";
+        toast.innerHTML = `<span>🚀</span> <span>${msg}</span>`;
+        document.body.appendChild(toast);
+        setTimeout(() => {
+            toast.classList.remove('translate-y-20', 'opacity-0');
+        }, 10);
+        setTimeout(() => {
+            toast.classList.add('translate-y-20', 'opacity-0');
+            setTimeout(() => toast.remove(), 300);
+        }, 3500);
+    }
+
+    function openCustomDialog(title, message, isConfirm, callback) {
+        document.getElementById('custom-dialog-title').innerText = title;
+        document.getElementById('custom-dialog-message').innerText = message;
+        
+        const cancelBtn = document.getElementById('custom-dialog-btn-cancel');
+        if (isConfirm) {
+            cancelBtn.classList.remove('hidden');
+        } else {
+            cancelBtn.classList.add('hidden');
+        }
+        
+        customDialogCallback = callback;
+        document.getElementById('custom-dialog-overlay').classList.remove('hidden');
+    }
+
+    function closeCustomDialog(approved) {
+        document.getElementById('custom-dialog-overlay').classList.add('hidden');
+        if (customDialogCallback) {
+            customDialogCallback(approved);
+            customDialogCallback = null;
+        }
+    }
+
+    // Initialize LocalStorage State
+    function initState() {
+        const savedState = localStorage.getItem('n4_grammar_project_state_v2');
+        if (savedState) {
+            try {
+                state = JSON.parse(savedState);
+            } catch (e) {
+                console.error("Error reading storage:", e);
+            }
+        }
+        
+        // Backfill empty keys if not exist
+        ALL_GRAMMAR.forEach(g => {
+            if (!state.progress[g.id]) state.progress[g.id] = 'todo';
+            if (!state.notes[g.id]) state.notes[g.id] = '';
+            if (!state.anki[g.id]) {
+                state.anki[g.id] = {
+                    interval: 0,
+                    repetition: 0,
+                    easeFactor: 2.5,
+                    nextReviewDate: 0 // Due immediately by default
+                };
+            }
+        });
+
+        // Initialize Time Machine Virtual Date if saved
+        const savedTime = localStorage.getItem('n4_grammar_virtual_time');
+        if (savedTime) {
+            currentVirtualTime = new Date(savedTime);
+        }
+        
+        saveState();
+        populateCategoryFilter();
+        updateVirtualClockDisplay();
+    }
+
+    function saveState() {
+        localStorage.setItem('n4_grammar_project_state_v2', JSON.stringify(state));
+        localStorage.setItem('n4_grammar_virtual_time', currentVirtualTime.toISOString());
+        updateProgressDashboard();
+        updateAnkiBadges();
+    }
+
+    function updateVirtualClockDisplay() {
+        const dateString = currentVirtualTime.toISOString().split('T')[0];
+        document.getElementById('virtual-date-display').innerText = dateString;
+    }
+
+    function fastForwardTime(days) {
+        currentVirtualTime.setDate(currentVirtualTime.getDate() + days);
+        updateVirtualClockDisplay();
+        saveState();
+        applyFilters();
+        showNotification(`⏰ 時光飛逝！時間已快進 ${days} 天。請注意卡片排程到期狀況！`);
+    }
+
+    // Calculate count of due items for Anki SM-2
+    function getDueItems() {
+        const nowMs = currentVirtualTime.getTime();
+        return ALL_GRAMMAR.filter(g => {
+            const ankiInfo = state.anki[g.id];
+            return ankiInfo && ankiInfo.nextReviewDate <= nowMs;
+        });
+    }
+
+    // Update Anki Badges
+    function updateAnkiBadges() {
+        const dueCount = getDueItems().length;
+        document.getElementById('due-count-badge').innerText = dueCount;
+        document.getElementById('tab-due-badge').innerText = dueCount;
+        
+        const btnAnki = document.getElementById('btn-anki-room');
+        if (dueCount > 0) {
+            btnAnki.className = "bg-gradient-to-r from-rose-500 to-orange-500 animate-pulse text-white font-bold px-4 py-1.5 rounded-lg shadow-md transition transform hover:scale-105 active:scale-95 flex items-center gap-1";
+        } else {
+            btnAnki.className = "bg-gradient-to-r from-emerald-500 to-teal-500 text-white font-bold px-4 py-1.5 rounded-lg shadow-md transition transform hover:scale-105 active:scale-95 flex items-center gap-1";
+        }
+    }
+
+    function rateAnkiCard(id, quality) {
+        let card = state.anki[id];
+        if (!card) {
+            card = { interval: 0, repetition: 0, easeFactor: 2.5, nextReviewDate: 0 };
+        }
+
+        let { interval, repetition, easeFactor } = card;
+
+        if (quality < 3) {
+            repetition = 0;
+            interval = 1;
+        } else {
+            if (repetition === 0) {
+                interval = 1;
+            } else if (repetition === 1) {
+                interval = 3; 
+            } else {
+                interval = Math.round(interval * easeFactor);
+            }
+            repetition++;
+        }
+
+        easeFactor = easeFactor + (0.1 - (5 - quality) * (0.08 + (5 - quality) * 0.02));
+        if (easeFactor < 1.3) easeFactor = 1.3;
+
+        const nextReview = new Date(currentVirtualTime);
+        nextReview.setDate(nextReview.getDate() + interval);
+
+        state.anki[id] = {
+            interval: interval,
+            repetition: repetition,
+            easeFactor: easeFactor,
+            nextReviewDate: nextReview.getTime()
+        };
+
+        if (quality >= 4) {
+            state.progress[id] = 'done';
+        } else {
+            state.progress[id] = 'doing';
+        }
+
+        saveState();
+        applyFilters();
+        showNotification(`🧠 已排程：下一複習將在 ${interval} 天後 (${nextReview.toISOString().split('T')[0]})`);
+    }
+
+    function populateCategoryFilter() {
+        const categories = new Set();
+        ALL_GRAMMAR.forEach(g => categories.add(g.category));
+        
+        const filterEl = document.getElementById('category-filter');
+        filterEl.innerHTML = '<option value="all">文法分類 (全部)</option>';
+        
+        categories.forEach(cat => {
+            const option = document.createElement('option');
+            option.value = cat;
+            option.textContent = cat;
+            filterEl.appendChild(option);
+        });
+    }
+
+    function updateProgressDashboard() {
+        const total = ALL_GRAMMAR.length;
+        let doneCount = 0;
+
+        const levelStats = {
+            'L1': { total: 0, done: 0 },
+            'L2': { total: 0, done: 0 },
+            'L3': { total: 0, done: 0 }
+        };
+
+        ALL_GRAMMAR.forEach(g => {
+            const status = state.progress[g.id];
+            const lvlId = g.levelId; 
+            
+            levelStats[lvlId].total++;
+            
+            if (status === 'done') {
+                doneCount++;
+                levelStats[lvlId].done++;
+            } else if (status === 'doing') {
+                doneCount += 0.5;
+                levelStats[lvlId].done += 0.5;
+            }
+        });
+
+        const overallPct = Math.round((doneCount / total) * 100);
+        document.getElementById('stats-total-pct').textContent = `${overallPct}%`;
+        
+        const masteredActual = ALL_GRAMMAR.filter(g => state.progress[g.id] === 'done').length;
+        const learningActual = ALL_GRAMMAR.filter(g => state.progress[g.id] === 'doing').length;
+        document.getElementById('stats-total-ratio').textContent = `${masteredActual} 掌握 / ${learningActual} 學習中`;
+        document.getElementById('stats-overall-progress').style.width = `${overallPct}%`;
+
+        // L1 Progress
+        const l1Pct = Math.round((levelStats['L1'].done / levelStats['L1'].total) * 100);
+        const l1Mastered = ALL_GRAMMAR.filter(g => g.levelId === 'L1' && state.progress[g.id] === 'done').length;
+        document.getElementById('stats-l1-pct').textContent = `${l1Pct}%`;
+        document.getElementById('stats-l1-ratio').textContent = `${l1Mastered} / ${levelStats['L1'].total}`;
+        document.getElementById('stats-l1-bar').style.width = `${l1Pct}%`;
+
+        // L2 Progress
+        const l2Pct = Math.round((levelStats['L2'].done / levelStats['L2'].total) * 100);
+        const l2Mastered = ALL_GRAMMAR.filter(g => g.levelId === 'L2' && state.progress[g.id] === 'done').length;
+        document.getElementById('stats-l2-pct').textContent = `${l2Pct}%`;
+        document.getElementById('stats-l2-ratio').textContent = `${l2Mastered} / ${levelStats['L2'].total}`;
+        document.getElementById('stats-l2-bar').style.width = `${l2Pct}%`;
+
+        // L3 Progress
+        const l3Pct = Math.round((levelStats['L3'].done / levelStats['L3'].total) * 100);
+        const l3Mastered = ALL_GRAMMAR.filter(g => g.levelId === 'L3' && state.progress[g.id] === 'done').length;
+        document.getElementById('stats-l3-pct').textContent = `${l3Pct}%`;
+        document.getElementById('stats-l3-ratio').textContent = `${l3Mastered} / ${levelStats['L3'].total}`;
+        document.getElementById('stats-l3-bar').style.width = `${l3Pct}%`;
+    }
+
+    function setLevelFilter(level) {
+        activeLevelFilter = level;
+        ['all', 'L1', 'L2', 'L3', 'due'].forEach(l => {
+            const btn = document.getElementById(`tab-lvl-${l}`);
+            if (!btn) return;
+            if (l === level) {
+                btn.className = "px-3 py-1.5 text-xs font-semibold rounded-lg bg-white dark:bg-slate-800 text-slate-800 dark:text-white shadow-sm transition";
+            } else if (l === 'due') {
+                btn.className = "px-3 py-1.5 text-xs font-bold rounded-lg text-rose-500 dark:text-rose-400 hover:text-rose-600 dark:hover:text-rose-300 transition flex items-center gap-1";
+            } else {
+                btn.className = "px-3 py-1.5 text-xs font-semibold rounded-lg text-slate-600 dark:text-slate-300 hover:text-slate-800 dark:hover:text-white transition";
+            }
+        });
+        applyFilters();
+    }
+
+    function applyFilters() {
+        const searchQuery = document.getElementById('search-input').value.toLowerCase().trim();
+        const statusFilter = document.getElementById('status-filter').value;
+        const categoryFilter = document.getElementById('category-filter').value;
+
+        const filteredGrammar = ALL_GRAMMAR.filter(g => {
+            if (activeLevelFilter === 'due') {
+                const nowMs = currentVirtualTime.getTime();
+                const ankiInfo = state.anki[g.id];
+                if (!ankiInfo || ankiInfo.nextReviewDate > nowMs) return false;
+            } else if (activeLevelFilter !== 'all') {
+                if (g.levelId !== activeLevelFilter) return false;
+            }
+
+            if (statusFilter !== 'all' && state.progress[g.id] !== statusFilter) return false;
+            if (categoryFilter !== 'all' && g.category !== categoryFilter) return false;
+
+            if (searchQuery) {
+                const userNotes = (state.notes[g.id] || '').toLowerCase();
+                const matchFound = 
+                    g.id.toLowerCase().includes(searchQuery) ||
+                    g.grammar.toLowerCase().includes(searchQuery) ||
+                    g.meaning.toLowerCase().includes(searchQuery) ||
+                    g.rule.toLowerCase().includes(searchQuery) ||
+                    g.example.toLowerCase().includes(searchQuery) ||
+                    g.exampleMeaning.toLowerCase().includes(searchQuery) ||
+                    userNotes.includes(searchQuery);
+                if (!matchFound) return false;
+            }
+            return true;
+        });
+
+        renderGrammarGrid(filteredGrammar);
+    }
+
+    function clearAllFilters() {
+        document.getElementById('search-input').value = '';
+        document.getElementById('status-filter').value = 'all';
+        document.getElementById('category-filter').value = 'all';
+        setLevelFilter('all');
+    }
+
+    function toggleFlashcardMode() {
+        isFlashcardMode = !isFlashcardMode;
+        const textEl = document.getElementById('flashcard-text');
+        const iconEl = document.getElementById('flashcard-icon');
+        const cardsContainer = document.getElementById('grammar-grid');
+
+        if (isFlashcardMode) {
+            textEl.textContent = "背誦模式: 開啟";
+            textEl.className = "text-pink-600 dark:text-pink-400 font-bold";
+            iconEl.textContent = "🙈";
+            cardsContainer.classList.add('flashcard-active');
+            showNotification("🙈 已開啟「背誦模式」！點擊卡片上模糊區塊，可臨時顯示中文字意。");
+        } else {
+            textEl.textContent = "背誦模式: 關閉";
+            textEl.className = "";
+            iconEl.textContent = "👁️";
+            cardsContainer.classList.remove('flashcard-active');
+        }
+        applyFilters();
+    }
+
+    function updateStatus(id, newStatus) {
+        state.progress[id] = newStatus;
+        saveState();
+        applyFilters();
+    }
+
+    function openQuizModal() {
+        document.getElementById('quiz-modal').classList.remove('hidden');
+        document.body.classList.add('overflow-hidden');
+        generateNewQuiz();
+    }
+
+    function closeQuizModal() {
+        document.getElementById('quiz-modal').classList.add('hidden');
+        document.body.classList.remove('overflow-hidden');
+    }
+
+    function saveNote(id, userNote) {
+        state.notes[id] = userNote;
+        saveState();
+    }
+
+    function renderGrammarGrid(grammarList) {
+        const grid = document.getElementById('grammar-grid');
+        const noResults = document.getElementById('no-results');
+
+        if (grammarList.length === 0) {
+            grid.innerHTML = '';
+            noResults.classList.remove('hidden');
+            return;
+        }
+
+        noResults.classList.add('hidden');
+        
+        grid.innerHTML = grammarList.map(g => {
+            const status = state.progress[g.id] || 'todo';
+            const note = state.notes[g.id] || '';
+            const ankiInfo = state.anki[g.id] || {};
+            const nextRevStr = ankiInfo.nextReviewDate ? new Date(ankiInfo.nextReviewDate).toISOString().split('T')[0] : '無排程';
+            
+            let levelBadgeColor = "bg-indigo-50 text-indigo-700 dark:bg-indigo-950/40 dark:text-indigo-300";
+            if (g.levelId === 'L2') levelBadgeColor = "bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300";
+            if (g.levelId === 'L3') levelBadgeColor = "bg-purple-50 text-purple-700 dark:bg-purple-950/40 dark:text-purple-300";
+
+            let cardBorders = "border-slate-200 dark:border-slate-800";
+            if (status === 'doing') cardBorders = "border-amber-300 dark:border-amber-700/80 ring-1 ring-amber-300/30";
+            if (status === 'done') cardBorders = "border-emerald-300 dark:border-emerald-700/80 ring-1 ring-emerald-300/30";
+
+            const isDue = ankiInfo.nextReviewDate && ankiInfo.nextReviewDate <= currentVirtualTime.getTime();
+            const dueIndicator = isDue ? `<span class="bg-rose-500 text-white text-[9px] font-black px-1.5 py-0.5 rounded-md uppercase animate-pulse">⏰ 待複習</span>` : '';
+
+            return `
+            <div class="bg-white dark:bg-slate-800 rounded-2xl p-5 border ${cardBorders} shadow-sm transition-all duration-300 hover:shadow-md flex flex-col justify-between group relative overflow-hidden">
+                <div>
+                    <div class="flex items-center justify-between mb-3">
+                        <div class="flex items-center space-x-2">
+                            <span class="text-xs font-mono font-bold text-slate-400 dark:text-slate-500">${g.id}</span>
+                            ${dueIndicator}
+                        </div>
+                        <div class="flex items-center space-x-1">
+                            <span class="text-[10px] uppercase tracking-wider font-extrabold px-2 py-0.5 rounded-full ${levelBadgeColor}">
+                                ${g.levelId === 'L1' ? 'L1 核心' : g.levelId === 'L2' ? 'L2 情境' : 'L3 進階'}
+                            </span>
+                            <span class="text-[10px] px-2 py-0.5 font-medium rounded-full bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300">
+                                ${g.category}
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <div class="text-xs text-slate-400 dark:text-slate-500">文法型態</div>
+                        <h4 class="text-xl font-black text-slate-900 dark:text-white group-hover:text-brand-500 transition-colors tracking-wide mt-1.5 flex items-center justify-between gap-2">
+                            <span>${g.grammar}</span>
+                            <button onclick="speakById('${g.id}', 'grammar')" class="flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold rounded-xl bg-brand-500 hover:bg-brand-600 active:bg-brand-700 text-white shadow-md shadow-brand-500/20 hover:scale-105 active:scale-95 transition shrink-0" title="語音播放文法">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072M18.364 5.636a9 9 0 010 12.728M12 18.75V5.25L7.75 9.5H4.5v5h3.25L12 18.75z" />
+                                </svg>
+                                <span>朗讀文法</span>
+                            </button>
+                        </h4>
+                    </div>
+
+                    <div class="mb-4 bg-slate-50 dark:bg-slate-900/40 p-3 rounded-xl border border-slate-100 dark:border-slate-700/30 relative">
+                        <span class="absolute top-1 right-2 text-[9px] font-semibold text-slate-300 dark:text-slate-600 uppercase tracking-wide">語意</span>
+                        <div class="text-xs font-semibold text-slate-400 dark:text-slate-500 mb-0.5">中文意思</div>
+                        <p class="text-sm font-bold text-slate-800 dark:text-slate-100 transition-all ${isFlashcardMode ? 'blur-sm select-none hover:blur-none duration-150 cursor-pointer' : ''}" onclick="this.classList.remove('blur-sm')">
+                            ${g.meaning}
+                        </p>
+                        <div class="mt-2 text-xs font-semibold text-slate-400 dark:text-slate-500 mb-0.5">接續規則</div>
+                        <code class="text-xs block bg-white dark:bg-slate-950 p-1.5 rounded-md text-brand-500 font-mono font-medium border border-slate-200/50 dark:border-slate-800/80 transition-all overflow-x-auto custom-scrollbar ${isFlashcardMode ? 'blur-sm select-none hover:blur-none duration-150 cursor-pointer' : ''}" onclick="this.classList.remove('blur-sm')">
+                            ${g.rule}
+                        </code>
+                    </div>
+
+                    <div class="mb-4 bg-indigo-50/20 dark:bg-slate-900/20 p-3 rounded-xl border border-indigo-100/30 dark:border-slate-700/20 relative">
+                        <span class="absolute top-1 right-2 text-[9px] font-semibold text-indigo-200 dark:text-indigo-800 uppercase tracking-wide">實務例句</span>
+                        <div class="text-xs font-semibold text-indigo-400/80 dark:text-slate-500 mb-1">日本語例句</div>
+                        <div class="text-[15px] font-bold text-slate-800 dark:text-slate-200 tracking-wide leading-relaxed flex flex-col sm:flex-row sm:items-start justify-between gap-3 pt-1">
+                            <span class="flex-grow">${g.example}</span>
+                            <button onclick="speakById('${g.id}', 'example')" class="flex items-center justify-center gap-1 px-3 py-1.5 text-xs font-bold rounded-xl bg-pink-500 hover:bg-pink-600 active:bg-pink-700 text-white shadow-md shadow-pink-500/20 hover:scale-105 active:scale-95 transition shrink-0 self-end sm:self-start" title="例句朗讀">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072M18.364 5.636a9 9 0 010 12.728M12 18.75V5.25L7.75 9.5H4.5v5h3.25L12 18.75z" />
+                                </svg>
+                                <span>聽讀例句</span>
+                            </button>
+                        </div>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-2 border-t border-indigo-100/50 dark:border-slate-800/80 pt-1.5 transition-all ${isFlashcardMode ? 'blur-sm select-none hover:blur-none duration-150 cursor-pointer' : ''}" onclick="this.classList.remove('blur-sm')">
+                            💡 ${g.exampleMeaning}
+                        </p>
+                    </div>
+
+                    <div class="mb-5">
+                        <div class="text-xs font-semibold text-slate-400 dark:text-slate-500 mb-1">我的學習筆記 / 補充單字</div>
+                        <textarea 
+                            onchange="saveNote('${g.id}', this.value)"
+                            placeholder="例：常用於工作報告、て形變化注意..." 
+                            rows="2" 
+                            class="w-full text-xs p-2 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg focus:outline-none focus:ring-1 focus:ring-brand-500 text-slate-700 dark:text-slate-300 placeholder:text-slate-300 dark:placeholder:text-slate-600 resize-none"
+                        >${note}</textarea>
+                    </div>
+                </div>
+
+                <div class="mt-2 pt-3 border-t border-slate-100 dark:border-slate-700/60 space-y-2">
+                    <div class="flex items-center justify-between text-[11px] text-slate-400">
+                        <span>下回複習時間</span>
+                        <span class="font-mono font-semibold text-indigo-500 dark:text-indigo-400">${nextRevStr}</span>
+                    </div>
+
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs text-slate-400 dark:text-slate-500 font-medium">專案管理進度</span>
+                        <div class="flex items-center space-x-1 bg-slate-100 dark:bg-slate-900 p-0.5 rounded-lg border border-slate-200/50 dark:border-slate-800/50">
+                            <button onclick="updateStatus('${g.id}', 'todo')" 
+                                    class="px-2 py-1 text-[10px] font-semibold rounded-md transition ${status === 'todo' ? 'bg-white dark:bg-slate-800 text-slate-800 dark:text-white shadow-sm ring-1 ring-slate-200/80 dark:ring-slate-700/50' : 'text-slate-400 hover:text-slate-600 dark:hover:text-slate-200'}">
+                                ◯ 未讀
+                            </button>
+                            <button onclick="updateStatus('${g.id}', 'doing')" 
+                                    class="px-2 py-1 text-[10px] font-semibold rounded-md transition ${status === 'doing' ? 'bg-amber-100 text-amber-800 dark:bg-amber-950/40 dark:text-amber-300 shadow-sm' : 'text-slate-400 hover:text-slate-600 dark:hover:text-slate-200'}">
+                                ◑ 學習中
+                            </button>
+                            <button onclick="updateStatus('${g.id}', 'done')" 
+                                    class="px-2 py-1 text-[10px] font-semibold rounded-md transition ${status === 'done' ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-300 shadow-sm' : 'text-slate-400 hover:text-slate-600 dark:hover:text-slate-200'}">
+                                ● 已掌握
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>`;
+        }).join('');
+    }
+
+    // ANKI REVISION ENGINE
+    let currentAnkiIndex = 0;
+    let dueAnkiCards = [];
+
+    function openAnkiStudyRoom() {
+        dueAnkiCards = getDueItems();
+        if (dueAnkiCards.length === 0) {
+            openCustomDialog("🎉 任務完成！", "今日所有的文法記憶卡片皆已複習完畢。您可以按時光加速器跳過幾天，測試下一次的到期推播！", false, null);
+            return;
+        }
+
+        currentAnkiIndex = 0;
+        document.getElementById('anki-modal').classList.remove('hidden');
+        document.body.classList.add('overflow-hidden');
+        renderAnkiCard();
+    }
+
+    function renderAnkiCard() {
+        const container = document.getElementById('anki-card-container');
+        if (currentAnkiIndex >= dueAnkiCards.length) {
+            container.innerHTML = `
+                <div class="text-center py-12 space-y-4">
+                    <span class="text-6xl">🏆</span>
+                    <h4 class="text-xl font-bold text-slate-800 dark:text-white">太棒了！今日複習完畢</h4>
+                    <p class="text-sm text-slate-500 dark:text-slate-400">你和 Mei-yi 今天又離合格更近了一步！</p>
+                    <button onclick="closeAnkiStudyRoom()" class="px-6 py-2 bg-gradient-to-r from-brand-500 to-indigo-600 text-white rounded-xl font-bold transition">
+                        回到地圖主頁
+                    </button>
+                </div>
+            `;
+            updateAnkiBadges();
+            return;
+        }
+
+        const g = dueAnkiCards[currentAnkiIndex];
+        const total = dueAnkiCards.length;
+
+        container.innerHTML = `
+            <div class="space-y-6">
+                <div class="flex justify-between items-center text-xs text-slate-400">
+                    <span>進度：${currentAnkiIndex + 1} / ${total} 張卡片</span>
+                    <span class="bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 font-mono font-bold px-2 py-0.5 rounded-full">${g.id}</span>
+                </div>
+
+                <div class="perspective-1000 w-full h-[380px]" onclick="flipAnkiCard()">
+                    <div id="anki-flipper" class="transform-style-3d transition-transform duration-500 relative w-full h-full cursor-pointer">
+                        
+                        <div class="bg-white dark:bg-slate-900 border-2 border-brand-200 dark:border-brand-900 rounded-3xl p-6 shadow-md backface-hidden flex flex-col justify-between absolute inset-0">
+                            <div class="space-y-4 text-center">
+                                <span class="text-xs uppercase font-extrabold tracking-wider bg-indigo-50 dark:bg-indigo-950/40 text-indigo-600 px-3 py-1 rounded-full">${g.category}</span>
+                                <h2 class="text-3xl font-black text-slate-900 dark:text-white pt-6">${g.grammar}</h2>
+                                <p class="text-xs text-slate-400 dark:text-slate-500 pt-8">💡 點擊卡片任何地方以翻面查看答案與解釋</p>
+                            </div>
+                            <div class="flex justify-center">
+                                <button onclick="event.stopPropagation(); speakById('${g.id}', 'grammar')" class="px-4 py-2 bg-brand-500 hover:bg-brand-600 text-white font-bold rounded-xl text-xs flex items-center gap-1 shadow">
+                                    🔊 聽讀文法
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="bg-white dark:bg-slate-900 border-2 border-emerald-500 rounded-3xl p-6 shadow-md backface-hidden rotate-y-180 flex flex-col justify-between absolute inset-0 overflow-y-auto custom-scrollbar">
+                            <div class="space-y-4">
+                                <div class="text-center pb-2 border-b border-slate-100 dark:border-slate-800">
+                                    <span class="text-xs font-bold text-emerald-500 uppercase tracking-wide">💡 記憶解答</span>
+                                </div>
+                                <div class="space-y-2">
+                                    <div class="text-xs text-slate-400">中文語意</div>
+                                    <div class="text-lg font-bold text-slate-900 dark:text-white">${g.meaning}</div>
+                                </div>
+                                <div class="space-y-2">
+                                    <div class="text-xs text-slate-400">接續公式</div>
+                                    <code class="text-xs block bg-slate-50 dark:bg-slate-950 p-2 rounded border border-slate-200/50 text-brand-500 font-mono">${g.rule}</code>
+                                </div>
+                                <div class="space-y-2 bg-indigo-50/20 dark:bg-slate-900/40 p-3 rounded-xl border border-indigo-100/30">
+                                    <div class="text-xs text-indigo-400 font-semibold flex justify-between items-center">
+                                        <span>日本語例句</span>
+                                        <button onclick="event.stopPropagation(); speakById('${g.id}', 'example')" class="px-2 py-1 bg-pink-500 hover:bg-pink-600 text-white font-bold rounded-lg text-[10px] flex items-center gap-0.5 shadow">
+                                            🔊 播放
+                                        </button>
+                                    </div>
+                                    <div class="text-sm font-bold text-slate-800 dark:text-slate-200 mt-1">${g.example}</div>
+                                    <p class="text-xs text-slate-500 dark:text-slate-400 border-t border-slate-100 dark:border-slate-800 pt-1 mt-1">💡 ${g.exampleMeaning}</p>
+                                </div>
+                            </div>
+                            <div class="text-center text-[10px] text-slate-400 pt-2">
+                                💡 點擊任何空白地方可以再次翻回正面
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="space-y-2" id="anki-ratings-panel">
+                    <div class="text-center text-xs font-bold text-slate-500 dark:text-slate-400">
+                        請誠實評估你的記憶熟練度：
+                    </div>
+                    <div class="grid grid-cols-4 gap-2">
+                        <button onclick="event.stopPropagation(); submitAnkiScore('${g.id}', 1)" class="p-2 bg-rose-50 hover:bg-rose-100 dark:bg-rose-950/20 dark:hover:bg-rose-950/40 text-rose-600 dark:text-rose-400 rounded-xl transition flex flex-col items-center">
+                            <span class="text-lg">❌</span>
+                            <span class="text-[10px] font-black mt-1">忘記了</span>
+                            <span class="text-[8px] opacity-75">1天後複習</span>
+                        </button>
+                        <button onclick="event.stopPropagation(); submitAnkiScore('${g.id}', 2)" class="p-2 bg-amber-50 hover:bg-amber-100 dark:bg-amber-950/20 dark:hover:bg-amber-950/40 text-amber-600 dark:text-amber-400 rounded-xl transition flex flex-col items-center">
+                            <span class="text-lg">😕</span>
+                            <span class="text-[10px] font-black mt-1">很吃力</span>
+                            <span class="text-[8px] opacity-75">2天後複習</span>
+                        </button>
+                        <button onclick="event.stopPropagation(); submitAnkiScore('${g.id}', 4)" class="p-2 bg-indigo-50 hover:bg-indigo-100 dark:bg-indigo-950/20 dark:hover:bg-indigo-950/40 text-indigo-600 dark:text-indigo-400 rounded-xl transition flex flex-col items-center">
+                            <span class="text-lg">👍</span>
+                            <span class="text-[10px] font-black mt-1">順利記住</span>
+                            <span class="text-[8px] opacity-75">漸進倍增</span>
+                        </button>
+                        <button onclick="event.stopPropagation(); submitAnkiScore('${g.id}', 5)" class="p-2 bg-emerald-50 hover:bg-emerald-100 dark:bg-emerald-950/20 dark:hover:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400 rounded-xl transition flex flex-col items-center">
+                            <span class="text-lg">🔥</span>
+                            <span class="text-[10px] font-black mt-1">太簡單了</span>
+                            <span class="text-[8px] opacity-75">大幅跨越</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        `;
+    }
+
+    function closeAnkiStudyRoom() {
+        document.getElementById('anki-modal').classList.add('hidden');
+        document.body.classList.remove('overflow-hidden');
+        applyFilters();
+    }
+
+    function flipAnkiCard() {
+        const flipper = document.getElementById('anki-flipper');
+        if (flipper) {
+            flipper.classList.toggle('rotate-y-180');
+        }
+    }
+
+    function submitAnkiScore(id, score) {
+        rateAnkiCard(id, score);
+        currentAnkiIndex++;
+        renderAnkiCard();
+    }
+
+    // WEB PUSH NOTIFICATION SYSTEM
+    function requestNativePushPermission() {
+        if (!('Notification' in window)) {
+            openCustomDialog("⚠️ 系統不支援", "此瀏覽器不支援原生網頁推播通知功能。", false, null);
+            return;
+        }
+
+        Notification.requestPermission().then(permission => {
+            if (permission === 'granted') {
+                openCustomDialog("🎉 授權成功！", "現在此 APP 在後台運行時，亦可以為您及時發送精美 N4 每日一句通知！", false, null);
+                document.getElementById('btn-native-push').innerText = "已授權 ✔";
+                document.getElementById('btn-native-push').disabled = true;
+            } else {
+                openCustomDialog("⛔ 權限遭拒", "您拒絕了通知權限，APP 將改為使用高保真手機鎖定模擬視窗進行推播提醒。", false, null);
+            }
+        });
+    }
+
+    function triggerMockPushNotification() {
+        const randomGrammar = ALL_GRAMMAR[Math.floor(Math.random() * ALL_GRAMMAR.length)];
+        
+        if ('Notification' in window && Notification.permission === 'granted') {
+            try {
+                const notification = new Notification("🇯🇵 N4 每日一句智慧推薦", {
+                    body: `【${randomGrammar.grammar}】 ${randomGrammar.meaning}\n例句：${randomGrammar.example}`,
+                    icon: "https://placehold.co/128x128/4f46e5/ffffff?text=N4"
+                });
+                notification.onclick = function() {
+                    window.focus();
+                    speakJapanese(randomGrammar.example);
+                };
+            } catch (e) {
+                console.warn("Native push blocked in sandbox wrapper:", e);
+            }
+        }
+
+        try {
+            const context = new (window.AudioContext || window.webkitAudioContext)();
+            const osc = context.createOscillator();
+            const gain = context.createGain();
+            osc.connect(gain);
+            gain.connect(context.destination);
+            osc.type = "sine";
+            osc.frequency.setValueAtTime(523.25, context.currentTime); 
+            osc.frequency.setValueAtTime(659.25, context.currentTime + 0.15); 
+            gain.gain.setValueAtTime(0.3, context.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.01, context.currentTime + 0.4);
+            osc.start();
+            osc.stop(context.currentTime + 0.45);
+        } catch(err) {
+            console.log("Audio contexts blocked:", err);
+        }
+
+        const mockPush = document.getElementById('phone-push-simulator');
+        document.getElementById('mock-push-title').innerText = `💡 每日推薦：${randomGrammar.grammar}`;
+        document.getElementById('mock-push-text').innerText = `${randomGrammar.meaning}\n例：${randomGrammar.example}`;
+        
+        document.getElementById('mock-push-btn-play').onclick = () => {
+            speakJapanese(randomGrammar.example);
+        };
+
+        document.getElementById('mock-push-btn-view').onclick = () => {
+            mockPush.classList.add('-translate-y-24', 'opacity-0');
+            setTimeout(() => mockPush.classList.add('hidden'), 500);
+            document.getElementById('search-input').value = randomGrammar.grammar;
+            applyFilters();
+            document.getElementById('grammar-grid').scrollIntoView({ behavior: 'smooth' });
+        };
+
+        document.getElementById('mock-push-btn-close').onclick = () => {
+            mockPush.classList.add('-translate-y-24', 'opacity-0');
+            setTimeout(() => mockPush.classList.add('hidden'), 500);
+        };
+
+        mockPush.classList.remove('hidden');
+        setTimeout(() => {
+            mockPush.classList.remove('-translate-y-24', 'opacity-0');
+        }, 10);
+    }
+
+    // Quiz Questions Generator with SMART Masking Engine Integration
+    function generateNewQuiz() {
+        const checkBtn = document.getElementById('quiz-check-btn');
+        if (checkBtn) {
+            checkBtn.textContent = "💡 驗證答案";
+            checkBtn.disabled = false;
+        }
+
+        const shuffled = [...ALL_GRAMMAR].sort(() => 0.5 - Math.random());
+        quizData = shuffled.slice(0, 5);
+
+        const container = document.getElementById('quiz-container');
+        if (!container) return;
+
+        container.innerHTML = quizData.map((item, index) => {
+            const maskedExample = getMaskedExample(item);
+            
+            return `
+            <div class="p-4 bg-slate-50 dark:bg-slate-900/60 rounded-xl border border-slate-100 dark:border-slate-700/50 space-y-3" id="q-card-${index}">
+                <div class="flex items-center justify-between">
+                    <span class="text-xs font-mono font-bold text-slate-400">Q${index+1} • ${item.id}</span>
+                    <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-200 dark:bg-slate-700 text-slate-600 dark:text-slate-300">
+                        ${item.category}
+                    </span>
+                </div>
+
+                <div class="text-xs text-slate-400 dark:text-slate-500 font-medium">例句克漏字</div>
+                <p class="text-[15px] font-bold text-slate-800 dark:text-slate-200 leading-relaxed tracking-wide">
+                    ${maskedExample}
+                </p>
+                <div class="text-xs text-slate-500 dark:text-slate-400 italic">
+                    (中文意思：${item.exampleMeaning})
+                </div>
+
+                <div class="grid grid-cols-1 gap-2 pt-2">
+                    <div class="text-xs font-semibold text-slate-400 dark:text-slate-500">此克漏字中，應填入的正確日文文法是：</div>
+                    <input type="text" id="quiz-ans-${index}" placeholder="例：～てください..." class="w-full text-sm px-3 py-2 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg focus:ring-1 focus:ring-brand-500 focus:outline-none text-slate-900 dark:text-white">
+                </div>
+
+                <div id="quiz-reveal-${index}" class="hidden mt-3 p-3 rounded-lg border text-xs space-y-1"></div>
+            </div>`;
+        }).join('');
+    }
+
+    function checkQuizAnswers() {
+        let score = 0;
+        
+        quizData.forEach((item, index) => {
+            const userInput = document.getElementById(`quiz-ans-${index}`).value.trim().toLowerCase();
+            const correctGrammar = item.grammar.trim().toLowerCase();
+            const revealBlock = document.getElementById(`quiz-reveal-${index}`);
+            const qCard = document.getElementById(`q-card-${index}`);
+
+            const cleanUser = userInput.replace(/^[～~]/, '').trim();
+            const cleanCorrect = correctGrammar.replace(/^[～~]/, '').trim();
+
+            const isCorrect = cleanUser === cleanCorrect || cleanUser === item.grammar.toLowerCase() || (item.grammar.toLowerCase().includes(userInput) && userInput.length >= 2);
+
+            revealBlock.classList.remove('hidden');
+            if (isCorrect) {
+                score++;
+                qCard.className = "p-4 bg-emerald-50/20 dark:bg-emerald-950/10 rounded-xl border border-emerald-300 dark:border-emerald-800/80 space-y-3";
+                revealBlock.className = "mt-3 p-3 rounded-lg bg-emerald-100/40 border border-emerald-200 text-emerald-800 dark:bg-emerald-950/40 dark:border-emerald-900 dark:text-emerald-300 text-xs space-y-2";
+                revealBlock.innerHTML = `
+                    <div class="font-bold flex items-center gap-1">✅ 答對了！</div>
+                    <div>文法：<span class="font-mono font-bold">${item.grammar}</span> (${item.meaning})</div>
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-t border-emerald-200/50 dark:border-emerald-900/50 pt-2 mt-1">
+                        <span>完整句：<span class="font-bold">${item.example}</span></span>
+                        <button onclick="speakJapanese('${item.example.replace(/'/g, "\\'")}')" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold flex items-center justify-center gap-1 transition shadow-sm hover:scale-105 active:scale-95 text-xs self-start">
+                            🔊 播放語音
+                        </button>
+                    </div>
+                `;
+            } else {
+                qCard.className = "p-4 bg-rose-50/20 dark:bg-rose-950/10 rounded-xl border border-rose-300 dark:border-rose-800/80 space-y-3";
+                revealBlock.className = "mt-3 p-3 rounded-lg bg-rose-100/40 border border-rose-200 text-rose-800 dark:bg-rose-950/40 dark:border-rose-900 dark:text-rose-300 text-xs space-y-2";
+                revealBlock.innerHTML = `
+                    <div class="font-bold flex items-center gap-1">❌ 再接再厲！您的回答：${userInput || '空'}</div>
+                    <div>正確解答：<span class="font-mono font-black">${item.grammar}</span> (${item.meaning})</div>
+                    <div>公式接續：<code>${item.rule}</code></div>
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-t border-rose-200/50 dark:border-rose-900/50 pt-2 mt-1">
+                        <span>完整例句：<span class="font-bold">${item.example}</span></span>
+                        <button onclick="speakJapanese('${item.example.replace(/'/g, "\\'")}')" class="px-3 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold flex items-center justify-center gap-1 transition shadow-sm hover:scale-105 active:scale-95 text-xs self-start">
+                            🔊 播放語音
+                        </button>
+                    </div>
+                `;
+            }
+        });
+
+        const checkBtn = document.getElementById('quiz-check-btn');
+        checkBtn.textContent = `🎯 測驗得分: ${score} / 5 分`;
+        checkBtn.disabled = true;
+        showNotification(`測驗完成！您獲得了 ${score} / 5 分！`);
+    }
+
+    function confirmResetAllProgress() {
+        openCustomDialog(
+            "⚠️ 確定要重置專案嗎？", 
+            "此操作將會清空您與朋友的所有日文學習進度、Anki演算法遺忘參數、虛擬時光加速器，以及您的個人筆記，此動作將無法復原！", 
+            true, 
+            function(approved) {
+                if (approved) {
+                    localStorage.removeItem('n4_grammar_project_state_v2');
+                    localStorage.removeItem('n4_grammar_virtual_time');
+                    state = { progress: {}, notes: {}, anki: {} };
+                    currentVirtualTime = new Date("2026-05-19T00:00:00");
+                    initState();
+                    applyFilters();
+                    showNotification("🔄 專案所有數據已成功重置！祝您擁有全新的學習體驗！");
+                }
+            }
+        );
+    }
+
+    function toggleDarkMode() {
+        const docHtml = document.documentElement;
+        const iconLight = document.getElementById('theme-icon-light');
+        const iconDark = document.getElementById('theme-icon-dark');
+        
+        if (docHtml.classList.contains('dark')) {
+            docHtml.classList.remove('dark');
+            localStorage.setItem('theme', 'light');
+            iconLight.classList.add('hidden');
+            iconDark.classList.remove('hidden');
+        } else {
+            // FIXED: Removed redundant '.documentElement' which caused classList of undefined TypeError.
+            docHtml.classList.add('dark');
+            localStorage.setItem('theme', 'dark');
+            iconLight.classList.remove('hidden');
+            iconDark.classList.add('hidden');
+        }
+    }
+
+    function initTheme() {
+        const savedTheme = localStorage.getItem('theme');
+        const systemPrefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        const docHtml = document.documentElement;
+        const iconLight = document.getElementById('theme-icon-light');
+        const iconDark = document.getElementById('theme-icon-dark');
+
+        if (savedTheme === 'dark' || (!savedTheme && systemPrefersDark)) {
+            docHtml.classList.add('dark');
+            if (iconLight && iconDark) {
+                iconLight.classList.remove('hidden');
+                iconDark.classList.add('hidden');
+            }
+        } else {
+            docHtml.classList.remove('dark');
+            if (iconLight && iconDark) {
+                iconLight.classList.add('hidden');
+                iconDark.classList.remove('hidden');
+            }
+        }
+    }
+
+    window.onload = function() {
+        initTheme();
+        initState();
+        applyFilters();
+        
+        if ('Notification' in window && Notification.permission === 'granted') {
+            const btn = document.getElementById('btn-native-push');
+            if (btn) {
+                btn.innerText = "已授權 ✔";
+                btn.disabled = true;
+            }
+        }
+    };
+</script>
+</body>
+</html>
